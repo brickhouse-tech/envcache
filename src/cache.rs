@@ -45,11 +45,7 @@ pub fn needs_refresh(config: &Config) -> Result<bool> {
 
     // TTL expired
     let elapsed = now.timestamp() - meta.timestamp;
-    if elapsed > config.ttl as i64 {
-        return Ok(true);
-    }
-
-    Ok(false)
+    Ok(elapsed > config.ttl as i64)
 }
 
 /// Write resolved secrets to the cache file and update meta.
